@@ -3,7 +3,7 @@ import { getIconLabel } from "./iconMap.js";
 
 const DEFAULT_DOI = "https://doi.org/10.1109/ICIDeA71740.2026.11818184";
 
-export default function Publications({ publications }) {
+export default function Publications({ publications = [] }) {
   return (
     <section id="publications" className="section">
       <div className="container">
@@ -14,7 +14,9 @@ export default function Publications({ publications }) {
         />
 
         {publications.map((pub) => {
-          const rawDoi = pub.doi || (pub.paperId === "11818184" ? DEFAULT_DOI : null);
+          const paperIdStr = String(pub.paperId ?? "");
+          const rawDoi =
+            pub.doi || (paperIdStr.includes("11818184") ? DEFAULT_DOI : null);
           const doiHref = rawDoi
             ? rawDoi.startsWith("http")
               ? rawDoi
