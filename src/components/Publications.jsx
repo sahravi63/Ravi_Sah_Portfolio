@@ -1,6 +1,8 @@
 import SectionHeader from "./SectionHeader.jsx";
 import { getIconLabel } from "./iconMap.js";
 
+const DEFAULT_DOI = "https://doi.org/10.1109/ICIDeA71740.2026.11818184";
+
 export default function Publications({ publications }) {
   return (
     <section id="publications" className="section">
@@ -12,10 +14,11 @@ export default function Publications({ publications }) {
         />
 
         {publications.map((pub) => {
-          const doiHref = pub.doi
-            ? pub.doi.startsWith("http")
-              ? pub.doi
-              : `https://doi.org/${pub.doi}`
+          const rawDoi = pub.doi || (pub.paperId === "11818184" ? DEFAULT_DOI : null);
+          const doiHref = rawDoi
+            ? rawDoi.startsWith("http")
+              ? rawDoi
+              : `https://doi.org/${rawDoi}`
             : null;
 
           return (
